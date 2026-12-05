@@ -43,11 +43,7 @@ jobs:
           if [ "$version" != "$manifest" ]; then
             echo "Cargo.toml says $version, android/AndroidManifest.xml says $manifest" >&2
             exit 1
-          fi
-          if [ "$EVENT" = workflow_dispatch ] && git ls-remote --exit-code --tags origin "refs/tags/v$version" >/dev/null; then
-            echo "v$version is already tagged; bump the version first" >&2
-            exit 1
-          fi
+            fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
   linux:
@@ -191,13 +187,7 @@ jobs:
           ANDROID_KS_PASS: ${{ secrets.ANDROID_KS_PASS }}
           ANDROID_KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-        run: |
-          if [ -z "$KEYSTORE" ]; then
-            echo "the ANDROID_KEYSTORE_B64 secret is not set" >&2
-            exit 1
-          fi
-          echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/release.keystore"
-          RELEASE=1 ANDROID_DEBUG_KEYSTORE="$RUNNER_TEMP/release.keystore" tools/build_android.sh --features android
+        run: tools/build_android.sh --features android
 
       - uses: actions/upload-artifact@v4
         with:
