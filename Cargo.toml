@@ -71,7 +71,7 @@ web_mobile = [
 android = [
     "world_download",
     "click_gui",
-    "explore_modrinth
+    "explore_modrinth",
     "gamepad",
     "lua_mods",
     "mobile_ui",
