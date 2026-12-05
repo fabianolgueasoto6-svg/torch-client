@@ -187,7 +187,7 @@ jobs:
           ANDROID_KS_PASS: ${{ secrets.ANDROID_KS_PASS }}
           ANDROID_KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-        run: rustup target add aarch64-linux-android --toolchain nightly-2026-11-17 && tools/build_android.sh --features android
+        run: mkdir -p ~/.android && keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -validity 10000 -dname 'CN=Android Debug' && rustup target add aarch64-linux-android --toolchain nightly-2026-11-17 && tools/build_android.sh --features android      
                 
         
       - uses: actions/upload-artifact@v4
