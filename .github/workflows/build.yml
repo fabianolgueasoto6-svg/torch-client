@@ -187,7 +187,9 @@ jobs:
           ANDROID_KS_PASS: ${{ secrets.ANDROID_KS_PASS }}
           ANDROID_KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-        run: tools/build_android.sh --features android
+        run: | 
+        rustup target add aarch64-linux-android --toolchain nightly-2026-11-17 || true
+        tools/build_android.sh --features android
 
       - uses: actions/upload-artifact@v4
         with:
