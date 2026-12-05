@@ -572,7 +572,7 @@ fn decide(bot: &Client, shared: &SharedMutex, run: &mut Run, snap: &Snap) -> Out
     }
 
     let out = match s.choice(setting::MODE) {
-        ScaffoldMode::Legit => {
+        ScaffoldMode::Legit | ScaffoldMode::Blatant => {
             run.reset_activation();
             legit_eagle(&ctx, run)
         }
