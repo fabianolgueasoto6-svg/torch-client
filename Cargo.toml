@@ -71,6 +71,7 @@ web_mobile = [
 android = [
     "world_download",
     "click_gui",
+    "explore_modrinth
     "gamepad",
     "lua_mods",
     "mobile_ui",
@@ -396,6 +397,9 @@ version = "0.22"
 
 [target.'cfg(target_os = "android")'.dependencies.webpki-roots]
 version = "1"
+[target.'cfg(target_os = "android")'.dependencies]
+mlua = { version = "0.11", features = ["luau", "vendored", "send"], optional = true }
+
 
 [target.'cfg(target_arch = "wasm32")'.dependencies.bevy]
 version = "0.19"
