@@ -239,3 +239,4 @@ jobs:
             --title "v$VERSION" \
             --generate-notes \
             "${draft[@]}"
+            
